@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leiratkozás – Familia</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header><img src="/icon.png" alt=""><a href="/">Familia</a></header>
+  <section lang="hu" data-lang="hu">
+    <h1>Leiratkozás a heti e-mailről</h1>
+    <p data-state="ask">Ha a gombra koppintasz, nem küldünk több heti összefoglalót.</p>
+    <p data-state="done" hidden>Leiratkoztál. Nem küldünk több heti e-mailt. Az appban, a Beállítások › Heti e-mail alatt bármikor újra bekapcsolhatod.</p>
+    <p data-state="bad" hidden>Ez a link hibás vagy már nem érvényes. Az appban, a Beállítások › Heti e-mail alatt kapcsolhatod ki.</p>
+    <p data-state="failed" hidden>Most nem sikerült. Próbáld újra később, vagy kapcsold ki az appban: Beállítások › Heti e-mail.</p>
+    <p data-state="ask"><button class="button" type="button" data-action="unsubscribe">Leiratkozom</button></p>
+  </section>
+  <section lang="en" data-lang="en">
+    <h2>Unsubscribe from the weekly e-mail</h2>
+    <p data-state="ask">Tap the button and we won't send you more weekly summaries.</p>
+    <p data-state="done" hidden>You're unsubscribed. You can turn the weekly e-mail back on in the app under Settings › Weekly e-mail.</p>
+    <p data-state="bad" hidden>This link is wrong or no longer valid. You can turn it off in the app under Settings › Weekly e-mail.</p>
+    <p data-state="failed" hidden>That didn't work. Try again later, or turn it off in the app under Settings › Weekly e-mail.</p>
+    <p data-state="ask"><button class="button" type="button" data-action="unsubscribe">Unsubscribe</button></p>
+  </section>
+  <nav>
+    <a href="/adatvedelem/">Adatvédelmi tájékoztató</a>
+    <a href="/privacy/" lang="en">Privacy policy</a>
+  </nav>
+</main>
+<script>
+  (function () {
+    var endpoint = 'https://tdhccoayhmkpqpsbspgg.supabase.co/functions/v1/weekly-email';
+    var params = new URLSearchParams(location.search);
+    var token = params.get('t') || '';
+    var english = params.get('lang') === 'en';
+    var sections = document.querySelectorAll('[data-lang]');
+    if (english) document.querySelector('main').insertBefore(sections[1], sections[0]);
+
+    function show(state) {
+      document.querySelectorAll('[data-state]').forEach(function (element) {
+        element.hidden = element.getAttribute('data-state') !== state;
+      });
+    }
+
+    if (!/^[0-9a-f-]{36}$/i.test(token)) return show('bad');
+
+    document.querySelectorAll('[data-action="unsubscribe"]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        fetch(endpoint + '?unsubscribe=' + encodeURIComponent(token), { method: 'POST' })
+          .then(function (response) { return response.json(); })
+          .then(function (result) { show(result.ok ? 'done' : 'bad'); })
+          .catch(function () { button.disabled = false; show('failed'); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
