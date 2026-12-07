@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5GSC4T2864.eu.hellofamilia.familia"],
+        "components": [
+          { "/": "/csatlakozas" },
+          { "/": "/csatlakozas/*" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.hellofamilia.familia",
+      "sha256_cert_fingerprints": ["D2:2B:41:B3:3C:58:2C:DB:DB:D7:07:37:D6:0D:C3:47:85:1C:8B:76:4B:29:01:75:8F:08:34:3F:4B:43:92:89"]
+    }
+  }
+]
